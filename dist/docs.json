@@ -1,0 +1,1682 @@
+{
+  "api": {
+    "name": "ChromecastPlugin",
+    "slug": "chromecastplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "initialize",
+        "signature": "(options?: InitializeOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "InitializeOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Initialize the Chromecast SDK with optional app ID.\nIf no app ID is provided, the default media receiver is used.",
+        "complexTypes": [
+          "InitializeOptions"
+        ],
+        "slug": "initialize"
+      },
+      {
+        "name": "requestSession",
+        "signature": "() => Promise<SessionObject>",
+        "parameters": [],
+        "returns": "Promise<SessionObject>",
+        "tags": [],
+        "docs": "Request a Chromecast session. This will show the device picker dialog.",
+        "complexTypes": [
+          "SessionObject"
+        ],
+        "slug": "requestsession"
+      },
+      {
+        "name": "launchMedia",
+        "signature": "(options: { mediaUrl: string; }) => Promise<{ success: boolean; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ mediaUrl: string; }"
+          }
+        ],
+        "returns": "Promise<{ success: boolean; }>",
+        "tags": [],
+        "docs": "Simple method to launch media on the current session.\nFor more control, use loadMedia instead.",
+        "complexTypes": [],
+        "slug": "launchmedia"
+      },
+      {
+        "name": "loadMedia",
+        "signature": "(options: LoadMediaOptions) => Promise<MediaObject>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "LoadMediaOptions"
+          }
+        ],
+        "returns": "Promise<MediaObject>",
+        "tags": [],
+        "docs": "Load media with full control over playback options.",
+        "complexTypes": [
+          "MediaObject",
+          "LoadMediaOptions"
+        ],
+        "slug": "loadmedia"
+      },
+      {
+        "name": "loadMediaWithHeaders",
+        "signature": "(options: LoadMediaWithHeadersOptions) => Promise<MediaObject>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "LoadMediaWithHeadersOptions"
+          }
+        ],
+        "returns": "Promise<MediaObject>",
+        "tags": [],
+        "docs": "Load media with authentication headers for protected content.",
+        "complexTypes": [
+          "MediaObject",
+          "LoadMediaWithHeadersOptions"
+        ],
+        "slug": "loadmediawithheaders"
+      },
+      {
+        "name": "mediaPause",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Pause the current media.",
+        "complexTypes": [],
+        "slug": "mediapause"
+      },
+      {
+        "name": "mediaPlay",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Play/resume the current media.",
+        "complexTypes": [],
+        "slug": "mediaplay"
+      },
+      {
+        "name": "mediaSeek",
+        "signature": "(options: { currentTime: number; }) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ currentTime: number; }"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "param",
+            "text": "options.currentTime - Position in seconds"
+          }
+        ],
+        "docs": "Seek to a position in the current media.",
+        "complexTypes": [],
+        "slug": "mediaseek"
+      },
+      {
+        "name": "mediaNext",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Skip to next item in queue.",
+        "complexTypes": [],
+        "slug": "medianext"
+      },
+      {
+        "name": "mediaPrev",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Go to previous item in queue.",
+        "complexTypes": [],
+        "slug": "mediaprev"
+      },
+      {
+        "name": "sessionStop",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Stop the current session and stop casting on the receiver.",
+        "complexTypes": [],
+        "slug": "sessionstop"
+      },
+      {
+        "name": "sessionLeave",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Leave the current session but keep the receiver playing.",
+        "complexTypes": [],
+        "slug": "sessionleave"
+      },
+      {
+        "name": "startRouteScan",
+        "signature": "(options?: { timeout?: number | undefined; } | undefined) => Promise<{ routes: RouteInfo[]; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ timeout?: number | undefined; } | undefined"
+          }
+        ],
+        "returns": "Promise<{ routes: RouteInfo[]; }>",
+        "tags": [],
+        "docs": "Start scanning for available Chromecast devices.",
+        "complexTypes": [
+          "RouteInfo"
+        ],
+        "slug": "startroutescan"
+      },
+      {
+        "name": "stopRouteScan",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Stop scanning for devices.",
+        "complexTypes": [],
+        "slug": "stoproutescan"
+      },
+      {
+        "name": "selectRoute",
+        "signature": "(options: { routeId: string; }) => Promise<SessionObject>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ routeId: string; }"
+          }
+        ],
+        "returns": "Promise<SessionObject>",
+        "tags": [],
+        "docs": "Connect to a specific device by route ID.",
+        "complexTypes": [
+          "SessionObject"
+        ],
+        "slug": "selectroute"
+      },
+      {
+        "name": "sendMessage",
+        "signature": "(options: { namespace: string; message: string; }) => Promise<SendMessageResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ namespace: string; message: string; }"
+          }
+        ],
+        "returns": "Promise<SendMessageResult>",
+        "tags": [],
+        "docs": "Send a custom message to the receiver.",
+        "complexTypes": [
+          "SendMessageResult"
+        ],
+        "slug": "sendmessage"
+      },
+      {
+        "name": "addMessageListener",
+        "signature": "(options: { namespace: string; }) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ namespace: string; }"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Add a listener for messages from the receiver on a specific namespace.",
+        "complexTypes": [],
+        "slug": "addmessagelistener"
+      },
+      {
+        "name": "removeMessageListener",
+        "signature": "(options: { namespace: string; }) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ namespace: string; }"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Remove a message listener for a specific namespace.",
+        "complexTypes": [],
+        "slug": "removemessagelistener"
+      },
+      {
+        "name": "networkDiagnostic",
+        "signature": "() => Promise<NetworkDiagnosticResult>",
+        "parameters": [],
+        "returns": "Promise<NetworkDiagnosticResult>",
+        "tags": [],
+        "docs": "Get network diagnostic information.",
+        "complexTypes": [
+          "NetworkDiagnosticResult"
+        ],
+        "slug": "networkdiagnostic"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: string, listenerFunc: ListenerCallback) => Promise<PluginListenerHandle> & PluginListenerHandle",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "string"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "ListenerCallback"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle> & PluginListenerHandle",
+        "tags": [],
+        "docs": "Add a listener for Chromecast events.\n\nAvailable events:\n- SESSION_LISTENER: Fired when a session is rejoined\n- SESSION_UPDATE: Fired when session state changes\n- SESSION_STARTED: Fired when a new session starts\n- SESSION_ENDED: Fired when session ends\n- SESSION_RESUMED: Fired when session is resumed\n- SESSION_START_FAILED: Fired when session fails to start\n- RECEIVER_LISTENER: Fired when receiver availability changes\n- MEDIA_LOAD: Fired when media is loaded\n- MEDIA_UPDATE: Fired when media state changes\n- RECEIVER_MESSAGE: Fired when a custom message is received\n- SETUP: Fired when plugin is set up",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ListenerCallback"
+        ],
+        "slug": "addlistenerstring-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "InitializeOptions",
+      "slug": "initializeoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "appId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "autoJoinPolicy",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'tab_and_origin_scoped' | 'origin_scoped' | 'page_scoped' | undefined"
+        },
+        {
+          "name": "defaultActionPolicy",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'create_session' | 'cast_this_tab' | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SessionObject",
+      "slug": "sessionobject",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "appId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "displayName",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "sessionId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "appImages",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "Array"
+          ],
+          "type": "Array<{ url: string }>"
+        },
+        {
+          "name": "receiver",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "{ friendlyName: string; label: string; volume: { level: number; muted: boolean; }; }"
+        },
+        {
+          "name": "media",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "MediaObject"
+          ],
+          "type": "MediaObject[]"
+        },
+        {
+          "name": "status",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "Array",
+      "slug": "array",
+      "docs": "",
+      "tags": [],
+      "methods": [
+        {
+          "name": "toString",
+          "signature": "() => string",
+          "parameters": [],
+          "returns": "string",
+          "tags": [],
+          "docs": "Returns a string representation of an array.",
+          "complexTypes": [],
+          "slug": "tostring"
+        },
+        {
+          "name": "toLocaleString",
+          "signature": "() => string",
+          "parameters": [],
+          "returns": "string",
+          "tags": [],
+          "docs": "Returns a string representation of an array. The elements are converted to string using their toLocalString methods.",
+          "complexTypes": [],
+          "slug": "tolocalestring"
+        },
+        {
+          "name": "pop",
+          "signature": "() => T | undefined",
+          "parameters": [],
+          "returns": "T | undefined",
+          "tags": [],
+          "docs": "Removes the last element from an array and returns it.\r\nIf the array is empty, undefined is returned and the array is not modified.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "pop"
+        },
+        {
+          "name": "push",
+          "signature": "(...items: T[]) => number",
+          "parameters": [
+            {
+              "name": "items",
+              "docs": "New elements to add to the array.",
+              "type": "T[]"
+            }
+          ],
+          "returns": "number",
+          "tags": [
+            {
+              "name": "param",
+              "text": "items New elements to add to the array."
+            }
+          ],
+          "docs": "Appends new elements to the end of an array, and returns the new length of the array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "push"
+        },
+        {
+          "name": "concat",
+          "signature": "(...items: ConcatArray<T>[]) => T[]",
+          "parameters": [
+            {
+              "name": "items",
+              "docs": "Additional arrays and/or items to add to the end of the array.",
+              "type": "ConcatArray<T>[]"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "items Additional arrays and/or items to add to the end of the array."
+            }
+          ],
+          "docs": "Combines two or more arrays.\r\nThis method returns a new array without modifying any existing arrays.",
+          "complexTypes": [
+            "T",
+            "ConcatArray"
+          ],
+          "slug": "concat"
+        },
+        {
+          "name": "concat",
+          "signature": "(...items: (T | ConcatArray<T>)[]) => T[]",
+          "parameters": [
+            {
+              "name": "items",
+              "docs": "Additional arrays and/or items to add to the end of the array.",
+              "type": "(T | ConcatArray<T>)[]"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "items Additional arrays and/or items to add to the end of the array."
+            }
+          ],
+          "docs": "Combines two or more arrays.\r\nThis method returns a new array without modifying any existing arrays.",
+          "complexTypes": [
+            "T",
+            "ConcatArray"
+          ],
+          "slug": "concat"
+        },
+        {
+          "name": "join",
+          "signature": "(separator?: string | undefined) => string",
+          "parameters": [
+            {
+              "name": "separator",
+              "docs": "A string used to separate one element of the array from the next in the resulting string. If omitted, the array elements are separated with a comma.",
+              "type": "string | undefined"
+            }
+          ],
+          "returns": "string",
+          "tags": [
+            {
+              "name": "param",
+              "text": "separator A string used to separate one element of the array from the next in the resulting string. If omitted, the array elements are separated with a comma."
+            }
+          ],
+          "docs": "Adds all the elements of an array into a string, separated by the specified separator string.",
+          "complexTypes": [],
+          "slug": "join"
+        },
+        {
+          "name": "reverse",
+          "signature": "() => T[]",
+          "parameters": [],
+          "returns": "T[]",
+          "tags": [],
+          "docs": "Reverses the elements in an array in place.\r\nThis method mutates the array and returns a reference to the same array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "reverse"
+        },
+        {
+          "name": "shift",
+          "signature": "() => T | undefined",
+          "parameters": [],
+          "returns": "T | undefined",
+          "tags": [],
+          "docs": "Removes the first element from an array and returns it.\r\nIf the array is empty, undefined is returned and the array is not modified.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "shift"
+        },
+        {
+          "name": "slice",
+          "signature": "(start?: number | undefined, end?: number | undefined) => T[]",
+          "parameters": [
+            {
+              "name": "start",
+              "docs": "The beginning index of the specified portion of the array.\r\nIf start is undefined, then the slice begins at index 0.",
+              "type": "number | undefined"
+            },
+            {
+              "name": "end",
+              "docs": "The end index of the specified portion of the array. This is exclusive of the element at the index 'end'.\r\nIf end is undefined, then the slice extends to the end of the array.",
+              "type": "number | undefined"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "start The beginning index of the specified portion of the array.\r\nIf start is undefined, then the slice begins at index 0."
+            },
+            {
+              "name": "param",
+              "text": "end The end index of the specified portion of the array. This is exclusive of the element at the index 'end'.\r\nIf end is undefined, then the slice extends to the end of the array."
+            }
+          ],
+          "docs": "Returns a copy of a section of an array.\r\nFor both start and end, a negative index can be used to indicate an offset from the end of the array.\r\nFor example, -2 refers to the second to last element of the array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "slice"
+        },
+        {
+          "name": "sort",
+          "signature": "(compareFn?: ((a: T, b: T) => number) | undefined) => this",
+          "parameters": [
+            {
+              "name": "compareFn",
+              "docs": "Function used to determine the order of the elements. It is expected to return\r\na negative value if first argument is less than second argument, zero if they're equal and a positive\r\nvalue otherwise. If omitted, the elements are sorted in ascending, ASCII character order.\r\n```ts\r\n[11,2,22,1].sort((a, b) => a - b)\r\n```",
+              "type": "((a: T, b: T) => number) | undefined"
+            }
+          ],
+          "returns": "this",
+          "tags": [
+            {
+              "name": "param",
+              "text": "compareFn Function used to determine the order of the elements. It is expected to return\r\na negative value if first argument is less than second argument, zero if they're equal and a positive\r\nvalue otherwise. If omitted, the elements are sorted in ascending, ASCII character order.\r\n```ts\r\n[11,2,22,1].sort((a, b) => a - b)\r\n```"
+            }
+          ],
+          "docs": "Sorts an array in place.\r\nThis method mutates the array and returns a reference to the same array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "sort"
+        },
+        {
+          "name": "splice",
+          "signature": "(start: number, deleteCount?: number | undefined) => T[]",
+          "parameters": [
+            {
+              "name": "start",
+              "docs": "The zero-based location in the array from which to start removing elements.",
+              "type": "number"
+            },
+            {
+              "name": "deleteCount",
+              "docs": "The number of elements to remove.",
+              "type": "number | undefined"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "start The zero-based location in the array from which to start removing elements."
+            },
+            {
+              "name": "param",
+              "text": "deleteCount The number of elements to remove."
+            },
+            {
+              "name": "returns",
+              "text": "An array containing the elements that were deleted."
+            }
+          ],
+          "docs": "Removes elements from an array and, if necessary, inserts new elements in their place, returning the deleted elements.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "splice"
+        },
+        {
+          "name": "splice",
+          "signature": "(start: number, deleteCount: number, ...items: T[]) => T[]",
+          "parameters": [
+            {
+              "name": "start",
+              "docs": "The zero-based location in the array from which to start removing elements.",
+              "type": "number"
+            },
+            {
+              "name": "deleteCount",
+              "docs": "The number of elements to remove.",
+              "type": "number"
+            },
+            {
+              "name": "items",
+              "docs": "Elements to insert into the array in place of the deleted elements.",
+              "type": "T[]"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "start The zero-based location in the array from which to start removing elements."
+            },
+            {
+              "name": "param",
+              "text": "deleteCount The number of elements to remove."
+            },
+            {
+              "name": "param",
+              "text": "items Elements to insert into the array in place of the deleted elements."
+            },
+            {
+              "name": "returns",
+              "text": "An array containing the elements that were deleted."
+            }
+          ],
+          "docs": "Removes elements from an array and, if necessary, inserts new elements in their place, returning the deleted elements.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "splice"
+        },
+        {
+          "name": "unshift",
+          "signature": "(...items: T[]) => number",
+          "parameters": [
+            {
+              "name": "items",
+              "docs": "Elements to insert at the start of the array.",
+              "type": "T[]"
+            }
+          ],
+          "returns": "number",
+          "tags": [
+            {
+              "name": "param",
+              "text": "items Elements to insert at the start of the array."
+            }
+          ],
+          "docs": "Inserts new elements at the start of an array, and returns the new length of the array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "unshift"
+        },
+        {
+          "name": "indexOf",
+          "signature": "(searchElement: T, fromIndex?: number | undefined) => number",
+          "parameters": [
+            {
+              "name": "searchElement",
+              "docs": "The value to locate in the array.",
+              "type": "T"
+            },
+            {
+              "name": "fromIndex",
+              "docs": "The array index at which to begin the search. If fromIndex is omitted, the search starts at index 0.",
+              "type": "number | undefined"
+            }
+          ],
+          "returns": "number",
+          "tags": [
+            {
+              "name": "param",
+              "text": "searchElement The value to locate in the array."
+            },
+            {
+              "name": "param",
+              "text": "fromIndex The array index at which to begin the search. If fromIndex is omitted, the search starts at index 0."
+            }
+          ],
+          "docs": "Returns the index of the first occurrence of a value in an array, or -1 if it is not present.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "indexof"
+        },
+        {
+          "name": "lastIndexOf",
+          "signature": "(searchElement: T, fromIndex?: number | undefined) => number",
+          "parameters": [
+            {
+              "name": "searchElement",
+              "docs": "The value to locate in the array.",
+              "type": "T"
+            },
+            {
+              "name": "fromIndex",
+              "docs": "The array index at which to begin searching backward. If fromIndex is omitted, the search starts at the last index in the array.",
+              "type": "number | undefined"
+            }
+          ],
+          "returns": "number",
+          "tags": [
+            {
+              "name": "param",
+              "text": "searchElement The value to locate in the array."
+            },
+            {
+              "name": "param",
+              "text": "fromIndex The array index at which to begin searching backward. If fromIndex is omitted, the search starts at the last index in the array."
+            }
+          ],
+          "docs": "Returns the index of the last occurrence of a specified value in an array, or -1 if it is not present.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "lastindexof"
+        },
+        {
+          "name": "every",
+          "signature": "<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S, thisArg?: any) => this is S[]",
+          "parameters": [
+            {
+              "name": "predicate",
+              "docs": "A function that accepts up to three arguments. The every method calls\r\nthe predicate function for each element in the array until the predicate returns a value\r\nwhich is coercible to the Boolean value false, or until the end of the array.",
+              "type": "(value: T, index: number, array: T[]) => value is S"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the predicate function.\r\nIf thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "boolean",
+          "tags": [
+            {
+              "name": "param",
+              "text": "predicate A function that accepts up to three arguments. The every method calls\r\nthe predicate function for each element in the array until the predicate returns a value\r\nwhich is coercible to the Boolean value false, or until the end of the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the predicate function.\r\nIf thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Determines whether all the members of an array satisfy the specified test.",
+          "complexTypes": [
+            "T",
+            "S"
+          ],
+          "slug": "every"
+        },
+        {
+          "name": "every",
+          "signature": "(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any) => boolean",
+          "parameters": [
+            {
+              "name": "predicate",
+              "docs": "A function that accepts up to three arguments. The every method calls\r\nthe predicate function for each element in the array until the predicate returns a value\r\nwhich is coercible to the Boolean value false, or until the end of the array.",
+              "type": "(value: T, index: number, array: T[]) => unknown"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the predicate function.\r\nIf thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "boolean",
+          "tags": [
+            {
+              "name": "param",
+              "text": "predicate A function that accepts up to three arguments. The every method calls\r\nthe predicate function for each element in the array until the predicate returns a value\r\nwhich is coercible to the Boolean value false, or until the end of the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the predicate function.\r\nIf thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Determines whether all the members of an array satisfy the specified test.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "every"
+        },
+        {
+          "name": "some",
+          "signature": "(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any) => boolean",
+          "parameters": [
+            {
+              "name": "predicate",
+              "docs": "A function that accepts up to three arguments. The some method calls\r\nthe predicate function for each element in the array until the predicate returns a value\r\nwhich is coercible to the Boolean value true, or until the end of the array.",
+              "type": "(value: T, index: number, array: T[]) => unknown"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the predicate function.\r\nIf thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "boolean",
+          "tags": [
+            {
+              "name": "param",
+              "text": "predicate A function that accepts up to three arguments. The some method calls\r\nthe predicate function for each element in the array until the predicate returns a value\r\nwhich is coercible to the Boolean value true, or until the end of the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the predicate function.\r\nIf thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Determines whether the specified callback function returns true for any element of an array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "some"
+        },
+        {
+          "name": "forEach",
+          "signature": "(callbackfn: (value: T, index: number, array: T[]) => void, thisArg?: any) => void",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "A function that accepts up to three arguments. forEach calls the callbackfn function one time for each element in the array.",
+              "type": "(value: T, index: number, array: T[]) => void"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "void",
+          "tags": [
+            {
+              "name": "param",
+              "text": "callbackfn A function that accepts up to three arguments. forEach calls the callbackfn function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Performs the specified action for each element in an array.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "foreach"
+        },
+        {
+          "name": "map",
+          "signature": "<U>(callbackfn: (value: T, index: number, array: T[]) => U, thisArg?: any) => U[]",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "A function that accepts up to three arguments. The map method calls the callbackfn function one time for each element in the array.",
+              "type": "(value: T, index: number, array: T[]) => U"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "U[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "callbackfn A function that accepts up to three arguments. The map method calls the callbackfn function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Calls a defined callback function on each element of an array, and returns an array that contains the results.",
+          "complexTypes": [
+            "U",
+            "T"
+          ],
+          "slug": "map"
+        },
+        {
+          "name": "filter",
+          "signature": "<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S, thisArg?: any) => S[]",
+          "parameters": [
+            {
+              "name": "predicate",
+              "docs": "A function that accepts up to three arguments. The filter method calls the predicate function one time for each element in the array.",
+              "type": "(value: T, index: number, array: T[]) => value is S"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the predicate function. If thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "S[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "predicate A function that accepts up to three arguments. The filter method calls the predicate function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the predicate function. If thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Returns the elements of an array that meet the condition specified in a callback function.",
+          "complexTypes": [
+            "S",
+            "T"
+          ],
+          "slug": "filter"
+        },
+        {
+          "name": "filter",
+          "signature": "(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any) => T[]",
+          "parameters": [
+            {
+              "name": "predicate",
+              "docs": "A function that accepts up to three arguments. The filter method calls the predicate function one time for each element in the array.",
+              "type": "(value: T, index: number, array: T[]) => unknown"
+            },
+            {
+              "name": "thisArg",
+              "docs": "An object to which the this keyword can refer in the predicate function. If thisArg is omitted, undefined is used as the this value.",
+              "type": "any"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [
+            {
+              "name": "param",
+              "text": "predicate A function that accepts up to three arguments. The filter method calls the predicate function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "thisArg An object to which the this keyword can refer in the predicate function. If thisArg is omitted, undefined is used as the this value."
+            }
+          ],
+          "docs": "Returns the elements of an array that meet the condition specified in a callback function.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "filter"
+        },
+        {
+          "name": "reduce",
+          "signature": "(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T) => T",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "A function that accepts up to four arguments. The reduce method calls the callbackfn function one time for each element in the array.",
+              "type": "(previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T"
+            }
+          ],
+          "returns": "T",
+          "tags": [
+            {
+              "name": "param",
+              "text": "callbackfn A function that accepts up to four arguments. The reduce method calls the callbackfn function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "initialValue If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value."
+            }
+          ],
+          "docs": "Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "reduce"
+        },
+        {
+          "name": "reduce",
+          "signature": "(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T, initialValue: T) => T",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "",
+              "type": "(previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T"
+            },
+            {
+              "name": "initialValue",
+              "docs": "",
+              "type": "T"
+            }
+          ],
+          "returns": "T",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "reduce"
+        },
+        {
+          "name": "reduce",
+          "signature": "<U>(callbackfn: (previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U, initialValue: U) => U",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "A function that accepts up to four arguments. The reduce method calls the callbackfn function one time for each element in the array.",
+              "type": "(previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U"
+            },
+            {
+              "name": "initialValue",
+              "docs": "If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value.",
+              "type": "U"
+            }
+          ],
+          "returns": "U",
+          "tags": [
+            {
+              "name": "param",
+              "text": "callbackfn A function that accepts up to four arguments. The reduce method calls the callbackfn function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "initialValue If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value."
+            }
+          ],
+          "docs": "Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.",
+          "complexTypes": [
+            "U",
+            "T"
+          ],
+          "slug": "reduce"
+        },
+        {
+          "name": "reduceRight",
+          "signature": "(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T) => T",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "A function that accepts up to four arguments. The reduceRight method calls the callbackfn function one time for each element in the array.",
+              "type": "(previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T"
+            }
+          ],
+          "returns": "T",
+          "tags": [
+            {
+              "name": "param",
+              "text": "callbackfn A function that accepts up to four arguments. The reduceRight method calls the callbackfn function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "initialValue If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value."
+            }
+          ],
+          "docs": "Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "reduceright"
+        },
+        {
+          "name": "reduceRight",
+          "signature": "(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T, initialValue: T) => T",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "",
+              "type": "(previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T"
+            },
+            {
+              "name": "initialValue",
+              "docs": "",
+              "type": "T"
+            }
+          ],
+          "returns": "T",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "reduceright"
+        },
+        {
+          "name": "reduceRight",
+          "signature": "<U>(callbackfn: (previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U, initialValue: U) => U",
+          "parameters": [
+            {
+              "name": "callbackfn",
+              "docs": "A function that accepts up to four arguments. The reduceRight method calls the callbackfn function one time for each element in the array.",
+              "type": "(previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U"
+            },
+            {
+              "name": "initialValue",
+              "docs": "If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value.",
+              "type": "U"
+            }
+          ],
+          "returns": "U",
+          "tags": [
+            {
+              "name": "param",
+              "text": "callbackfn A function that accepts up to four arguments. The reduceRight method calls the callbackfn function one time for each element in the array."
+            },
+            {
+              "name": "param",
+              "text": "initialValue If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value."
+            }
+          ],
+          "docs": "Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.",
+          "complexTypes": [
+            "U",
+            "T"
+          ],
+          "slug": "reduceright"
+        }
+      ],
+      "properties": [
+        {
+          "name": "length",
+          "tags": [],
+          "docs": "Gets or sets the length of the array. This is a number one higher than the highest index in the array.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "ConcatArray",
+      "slug": "concatarray",
+      "docs": "",
+      "tags": [],
+      "methods": [
+        {
+          "name": "join",
+          "signature": "(separator?: string | undefined) => string",
+          "parameters": [
+            {
+              "name": "separator",
+              "docs": "",
+              "type": "string | undefined"
+            }
+          ],
+          "returns": "string",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "slug": "join"
+        },
+        {
+          "name": "slice",
+          "signature": "(start?: number | undefined, end?: number | undefined) => T[]",
+          "parameters": [
+            {
+              "name": "start",
+              "docs": "",
+              "type": "number | undefined"
+            },
+            {
+              "name": "end",
+              "docs": "",
+              "type": "number | undefined"
+            }
+          ],
+          "returns": "T[]",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "T"
+          ],
+          "slug": "slice"
+        }
+      ],
+      "properties": [
+        {
+          "name": "length",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "MediaObject",
+      "slug": "mediaobject",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "currentItemId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "currentTime",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "customData",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, unknown>"
+        },
+        {
+          "name": "mediaSessionId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "playbackRate",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "playerState",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'IDLE' | 'PLAYING' | 'PAUSED' | 'BUFFERING' | 'UNKNOWN'"
+        },
+        {
+          "name": "idleReason",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'CANCELLED' | 'ERROR' | 'FINISHED' | 'INTERRUPTED' | undefined"
+        },
+        {
+          "name": "isAlive",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "volume",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "{ level: number; muted: boolean; }"
+        },
+        {
+          "name": "media",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "Record",
+            "MediaMetadata"
+          ],
+          "type": "{ contentId: string; contentType: string; customData: Record<string, unknown>; duration: number; streamType: 'BUFFERED' | 'LIVE' | 'OTHER'; metadata?: MediaMetadata | undefined; } | undefined"
+        },
+        {
+          "name": "sessionId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "MediaMetadata",
+      "slug": "mediametadata",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "metadataType",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "subtitle",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "images",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "Array"
+          ],
+          "type": "Array<{ url: string }>"
+        }
+      ]
+    },
+    {
+      "name": "LoadMediaOptions",
+      "slug": "loadmediaoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "contentId",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "customData",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, unknown>"
+        },
+        {
+          "name": "contentType",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "duration",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "streamType",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'buffered' | 'live' | 'other' | 'BUFFERED' | 'LIVE' | 'OTHER' | undefined"
+        },
+        {
+          "name": "autoPlay",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "currentTime",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "metadata",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "MediaMetadata"
+          ],
+          "type": "MediaMetadata"
+        },
+        {
+          "name": "textTrackStyle",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "TextTrackStyle"
+          ],
+          "type": "TextTrackStyle"
+        }
+      ]
+    },
+    {
+      "name": "TextTrackStyle",
+      "slug": "texttrackstyle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "fontScale",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "fontFamily",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "LoadMediaWithHeadersOptions",
+      "slug": "loadmediawithheadersoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "authHeaders",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, string>"
+        },
+        {
+          "name": "authToken",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "RouteInfo",
+      "slug": "routeinfo",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "isNearbyDevice",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SendMessageResult",
+      "slug": "sendmessageresult",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "success",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "error",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NetworkDiagnosticResult",
+      "slug": "networkdiagnosticresult",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "networkConnected",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "networkType",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "networkState",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "isWiFi",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "warning",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "error",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "googlePlayServices",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "gmsError",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "castConnectionAvailable",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "Record",
+      "slug": "record",
+      "docs": "Construct a type with a set of properties K of type T",
+      "types": [
+        {
+          "text": "{\r\n    [P in K]: T;\r\n}",
+          "complexTypes": [
+            "K",
+            "T"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ListenerCallback",
+      "slug": "listenercallback",
+      "docs": "",
+      "types": [
+        {
+          "text": "(err: any, ...args: any[]): void",
+          "complexTypes": []
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}
